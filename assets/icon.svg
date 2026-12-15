@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="10" x2="117" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22213f"/>
+      <stop offset="1" stop-color="#0c1e2a"/>
+    </linearGradient>
+    <linearGradient id="ship" x1="44" y1="18" x2="80" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset=".55" stop-color="#bdcaff"/>
+      <stop offset="1" stop-color="#7eeed8"/>
+    </linearGradient>
+    <filter id="glow" x="22" y="7" width="84" height="117" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="34" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="47" stroke="#b7a4ff" stroke-opacity=".35" stroke-width="1.5"/>
+  <circle cx="64" cy="64" r="39" stroke="#7cebd7" stroke-opacity=".13"/>
+  <path d="M64 17 80 65l-4 28-12 18-12-18-4-28 16-48Z" fill="url(#ship)" filter="url(#glow)"/>
+  <path d="m48 64-17 25 16-6 1-19Zm32 0 17 25-16-6-1-19Z" fill="#8880dd"/>
+  <path d="m57 95 7 18 7-18-7 5-7-5Z" fill="#ffbd83"/>
+  <path d="M64 31v25" stroke="#88f4df" stroke-linecap="round" stroke-width="4"/>
+  <circle cx="64" cy="68" r="6" fill="#6fe4d1"/>
+  <circle cx="64" cy="68" r="2" fill="#fff"/>
+  <path d="m27 37 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Zm78 44 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5 1.5-4Z" fill="#c7baff"/>
+</svg>

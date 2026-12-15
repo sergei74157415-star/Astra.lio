@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#090b16" />
+    <meta name="description" content="ASTRA — короткие космические рейсы, улучшения корабля и целая галактика для исследования. Играй даже без интернета." />
+    <title>ASTRA — звёздный рейс</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-frame">
+      <section id="home-screen" class="screen active" aria-label="Главная база">
+        <header class="app-header">
+          <div class="brand-lockup" aria-label="ASTRA">
+            <div class="brand-icon" aria-hidden="true"><span></span></div>
+            <div class="brand-wordmark"><strong>ASTRA</strong><small>STAR RUNNER</small></div>
+          </div>
+          <div class="header-actions">
+            <div class="currency-pill" aria-label="Запас искр">
+              <span class="spark-symbol" aria-hidden="true">✦</span>
+              <span id="credit-count">35</span>
+            </div>
+            <button id="sound-toggle" class="icon-button" type="button" aria-label="Включить звук" title="Звук">
+              <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="home-main">
+          <div class="welcome-row">
+            <div>
+              <p class="micro-label">КОМАНДИР, РАДЫ ВИДЕТЬ</p>
+              <h2>Куда сегодня?</h2>
+            </div>
+            <div class="pilot-level" aria-label="Ранг пилота">
+              <span class="pilot-level-icon">✧</span>
+              <span><small>ПИЛОТ</small><strong id="pilot-rank">01</strong></span>
+            </div>
+          </div>
+
+          <section class="hero-card" aria-labelledby="stage-title">
+            <div class="hero-stars" aria-hidden="true"></div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="planet-glow"></div>
+              <div class="planet-ring"></div>
+              <div class="planet"></div>
+              <svg class="hero-ship" viewBox="0 0 88 112" fill="none">
+                <path d="m44 5 17 49-3 36-14 15-14-15-3-36L44 5Z" fill="#F2F1FF"/>
+                <path d="m44 5 17 49-17-8V5Z" fill="#A8A4FF"/>
+                <path d="m30 53-19 29 18-5 1-24Zm28 0 19 29-18-5-1-24Z" fill="#7672D7"/>
+                <path d="m37 95 7 17 7-17-7 4-7-4Z" fill="#FFB474"/>
+                <path d="M44 17v29" stroke="#78F0DB" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="44" cy="61" r="6" fill="#7DEAD8"/>
+                <circle cx="44" cy="61" r="2" fill="#F8FFFF"/>
+              </svg>
+              <span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span>
+              <span class="art-star star-one">✦</span><span class="art-star star-two">·</span><span class="art-star star-three">✦</span>
+            </div>
+            <div class="hero-copy">
+              <span class="sector-badge"><i></i> МАРШРУТ ОТКРЫТ</span>
+              <p class="hero-overline" id="hero-chapter">СЕКТОР 01 <span>·</span> ЗОНА ИССЛЕДОВАНИЯ</p>
+              <h1 id="stage-title">Тихая<br />орбита</h1>
+              <p class="hero-description">Там, где кончаются карты,<br />начинаются истории.</p>
+            </div>
+            <div class="hero-bottom">
+              <div class="hero-level-row">
+                <span id="stage-caption">ЭПИЗОД 01 / 10</span>
+                <span class="run-time"><span aria-hidden="true">◷</span> около 2 мин</span>
+              </div>
+              <div class="stage-progress" aria-label="Прогресс сектора"><span id="stage-progress-fill"></span></div>
+              <button id="start-run" class="primary-button launch-button" type="button">
+                <span class="launch-icon" aria-hidden="true">➜</span>
+                <span>НАЧАТЬ ПОЛЁТ<small>Короткий рейс · работает офлайн</small></span>
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="daily-card" aria-labelledby="daily-heading">
+            <div class="daily-symbol" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M24 5 28.8 18.2 43 19l-11 8.8 3.8 13.7L24 33.8 12.2 41.5 16 27.8 5 19l14.2-.8L24 5Z"/><circle cx="24" cy="24" r="5"/></svg>
+            </div>
+            <div class="daily-copy">
+              <div class="daily-title-row"><p class="micro-label">КОНТРАКТ ДНЯ</p><span id="daily-status" class="daily-status">ЕЖЕДНЕВНО</span></div>
+              <h3 id="daily-heading">Собери 20 искр</h3>
+              <div class="daily-progress-track"><span id="daily-progress-fill"></span></div>
+              <p class="daily-progress-copy"><span id="daily-progress-text">0 / 20</span><span>награда <b>+25 <i>✦</i></b></span></p>
+            </div>
+            <button id="claim-daily" class="claim-button" type="button" aria-label="Забрать награду контракта">↗</button>
+          </section>
+
+          <div class="section-heading">
+            <div><p class="micro-label">ТВОЯ ГАЛАКТИКА</p><h3>Растём с каждым рейсом</h3></div>
+            <span class="little-spark" aria-hidden="true">✦</span>
+          </div>
+          <section class="stat-grid" aria-label="Статистика пилота">
+            <article class="stat-card"><span class="stat-icon violet" aria-hidden="true">◎</span><div><strong id="stat-clears">0</strong><span>секторов пройдено</span></div></article>
+            <article class="stat-card"><span class="stat-icon mint" aria-hidden="true">⌁</span><div><strong id="stat-best">01</strong><span>лучший маршрут</span></div></article>
+          </section>
+          <p class="offline-note"><span aria-hidden="true">◉</span> Все рейсы сохраняются на устройстве. Интернет не нужен.</p>
+        </main>
+
+        <nav class="bottom-nav" aria-label="Основная навигация">
+          <button class="nav-button active" data-screen="home-screen" type="button" aria-current="page"><span class="nav-icon">⌂</span><small>БАЗА</small></button>
+          <button class="nav-button" data-screen="hangar-screen" type="button"><span class="nav-icon">◇</span><small>АНГАР</small></button>
+          <button class="nav-button" data-screen="map-screen" type="button"><span class="nav-icon">✣</span><small>КАРТА</small></button>
+        </nav>
+      </section>
+
+      <section id="hangar-screen" class="screen sub-screen" aria-label="Ангар">
+        <header class="app-header">
+          <div class="brand-lockup">
+            <div class="brand-icon" aria-hidden="true"><span></span></div>
+            <div class="brand-wordmark"><strong>ASTRA</strong><small>АНГАР</small></div>
+          </div>
+          <div class="header-actions"><div class="currency-pill"><span class="spark-symbol" aria-hidden="true">✦</span><span id="hangar-credit-count">35</span></div></div>
+        </header>
+        <main class="sub-main">
+          <div class="subpage-heading"><p class="micro-label">УЛУЧШАЙСЯ С КАЖДЫМ РЕЙСОМ</p><h1>Твой корабль</h1><p>Небольшой апгрейд — большая разница в глубоком космосе.</p></div>
+          <div class="hangar-ship-card">
+            <div class="hangar-ship-orbit" aria-hidden="true"><div class="hangar-planet"></div><svg viewBox="0 0 88 112" fill="none"><path d="m44 5 17 49-3 36-14 15-14-15-3-36L44 5Z" fill="#F2F1FF"/><path d="m44 5 17 49-17-8V5Z" fill="#A8A4FF"/><path d="m30 53-19 29 18-5 1-24Zm28 0 19 29-18-5-1-24Z" fill="#7672D7"/><path d="m37 95 7 17 7-17-7 4-7-4Z" fill="#FFB474"/><circle cx="44" cy="61" r="6" fill="#7DEAD8"/></svg></div>
+            <div class="hangar-ship-copy"><span class="sector-badge"><i></i> КЛАСС «ИСКРА»</span><h2>Маленький<br />следопыт</h2><p>Лёгкий, быстрый и всегда готов к прыжку.</p></div>
+            <div class="ship-rating"><span><small>МОЩНОСТЬ</small><b id="ship-power">100</b></span><span class="rating-line"><i id="ship-power-fill"></i></span></div>
+          </div>
+          <div class="module-heading"><div><p class="micro-label">МАСТЕРСКАЯ</p><h2>Модули корабля</h2></div><span>УЛУЧШЕНИЯ <b>↗</b></span></div>
+          <div id="module-grid" class="module-grid"></div>
+          <p class="hangar-tip"><span>✦</span> Искры можно найти в каждом рейсе. Повторяй пройденные уровни, чтобы собрать больше.</p>
+        </main>
+        <nav class="bottom-nav" aria-label="Основная навигация">
+          <button class="nav-button" data-screen="home-screen" type="button"><span class="nav-icon">⌂</span><small>БАЗА</small></button>
+          <button class="nav-button active" data-screen="hangar-screen" type="button" aria-current="page"><span class="nav-icon">◇</span><small>АНГАР</small></button>
+          <button class="nav-button" data-screen="map-screen" type="button"><span class="nav-icon">✣</span><small>КАРТА</small></button>
+        </nav>
+      </section>
+
+      <section id="map-screen" class="screen sub-screen" aria-label="Карта секторов">
+        <header class="app-header">
+          <div class="brand-lockup">
+            <div class="brand-icon" aria-hidden="true"><span></span></div>
+            <div class="brand-wordmark"><strong>ASTRA</strong><small>КАРТА СЕКТОРОВ</small></div>
+          </div>
+          <div class="header-actions"><div class="currency-pill"><span class="spark-symbol" aria-hidden="true">✦</span><span id="map-credit-count">35</span></div></div>
+        </header>
+        <main class="sub-main map-main">
+          <div class="subpage-heading"><p class="micro-label">ДАЛЬШЕ — БОЛЬШЕ</p><h1>Карта звёзд</h1><p>Выбирай знакомый маршрут или открывай новые миры.</p></div>
+          <div class="map-summary"><div class="map-summary-orbit" aria-hidden="true">✧</div><div><strong id="map-unlocked-count">1 из 10</strong><span>секторов открыто</span></div><span class="map-summary-end">КУРС<br /><b>ВВЕРХ</b></span></div>
+          <div id="sector-grid" class="sector-grid"></div>
+        </main>
+        <nav class="bottom-nav" aria-label="Основная навигация">
+          <button class="nav-button" data-screen="home-screen" type="button"><span class="nav-icon">⌂</span><small>БАЗА</small></button>
+          <button class="nav-button" data-screen="hangar-screen" type="button"><span class="nav-icon">◇</span><small>АНГАР</small></button>
+          <button class="nav-button active" data-screen="map-screen" type="button" aria-current="page"><span class="nav-icon">✣</span><small>КАРТА</small></button>
+        </nav>
+      </section>
+
+      <section id="game-screen" class="screen game-screen" aria-label="Космический рейс">
+        <canvas id="game-canvas" aria-label="Игровое поле ASTRA"></canvas>
+        <div class="game-vignette" aria-hidden="true"></div>
+        <header class="run-hud">
+          <div class="run-hud-top">
+            <button id="pause-button" class="run-icon-button" type="button" aria-label="Пауза"><span>Ⅱ</span></button>
+            <div class="run-title"><span id="run-stage-label">СЕКТОР 01</span><strong id="run-stage-name">Тихая орбита</strong></div>
+            <div class="timer-pill"><span class="timer-dot"></span><strong id="run-timer">1:20</strong></div>
+          </div>
+          <div class="run-hud-status">
+            <div class="hull-indicator"><span class="micro-label">КОРПУС</span><div id="hull-pips" class="hull-pips" aria-label="Запас прочности"></div></div>
+            <div class="run-scrap"><span>✦</span><b id="run-scrap-count">0</b></div>
+          </div>
+          <div class="run-xp"><div class="run-xp-label"><span>УРОВЕНЬ <b id="run-level">1</b></span><span id="run-xp-label">0 / 5</span></div><div class="run-xp-track"><span id="run-xp-fill"></span></div></div>
+          <div id="boss-health-wrap" class="boss-health-wrap" hidden><div class="boss-label"><span>СТРАЖ СЕКТОРА</span><span>БОСС</span></div><div class="boss-track"><span id="boss-health-fill"></span></div></div>
+        </header>
+        <div id="control-hint" class="control-hint"><span>✧</span> Двигайся стиком · орудие стреляет само</div>
+        <div id="joystick-zone" class="joystick-zone" aria-label="Виртуальный джойстик">
+          <div class="joystick-ring"><div id="joystick-knob" class="joystick-knob"></div></div>
+          <span class="joystick-cross cross-x" aria-hidden="true"></span><span class="joystick-cross cross-y" aria-hidden="true"></span>
+        </div>
+        <button id="dash-button" class="dash-button" type="button" aria-label="Рывок">
+          <span class="dash-symbol">➤</span><span>РЫВОК</span><i id="dash-cooldown" class="dash-cooldown"></i>
+        </button>
+
+        <div id="upgrade-overlay" class="modal-layer" aria-hidden="true">
+          <div class="modal-card upgrade-modal">
+            <span class="modal-kicker">✦  НОВЫЙ УРОВЕНЬ</span>
+            <h2>Выбери улучшение</h2>
+            <p>Каждый модуль меняет ход этого рейса.</p>
+            <div id="upgrade-options" class="upgrade-options"></div>
+          </div>
+        </div>
+        <div id="pause-overlay" class="modal-layer" aria-hidden="true">
+          <div class="modal-card pause-modal">
+            <div class="pause-emblem" aria-hidden="true">Ⅱ</div>
+            <span class="modal-kicker">МОЖНО ПЕРЕДОХНУТЬ</span>
+            <h2>Полет на паузе</h2>
+            <p>Галактика подождёт. Продолжишь — всё будет на месте.</p>
+            <button id="resume-button" class="primary-button modal-primary" type="button">ПРОДОЛЖИТЬ ПОЛЁТ <span>↗</span></button>
+            <button id="abandon-button" class="text-button" type="button">Вернуться на базу</button>
+          </div>
+        </div>
+        <div id="result-overlay" class="modal-layer" aria-hidden="true">
+          <div class="modal-card result-modal">
+            <div id="result-emblem" class="result-emblem" aria-hidden="true">✦</div>
+            <span id="result-kicker" class="modal-kicker">МАРШРУТ ЗАВЕРШЁН</span>
+            <h2 id="result-title">Сектор пройден!</h2>
+            <p id="result-description">Впереди уже виднеются новые звёзды.</p>
+            <div class="result-reward"><span>НАГРАДА ЗА РЕЙС</span><strong><i>✦</i> +<b id="result-reward-count">0</b></strong></div>
+            <div class="result-stats"><span>ПРОТИВНИКИ <b id="result-kills">0</b></span><span>ОСКОЛКИ <b id="result-fragments">0</b></span></div>
+            <button id="result-primary" class="primary-button modal-primary" type="button">СЛЕДУЮЩИЙ СЕКТОР <span>↗</span></button>
+            <button id="result-secondary" class="text-button" type="button">Ещё раз</button>
+            <button id="result-home" class="result-home-button" type="button">Вернуться на базу</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>

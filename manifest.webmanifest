@@ -1,0 +1,20 @@
+{
+  "name": "ASTRA — звёздный рейс",
+  "short_name": "ASTRA",
+  "description": "Короткие космические рейсы, улучшения корабля и галактика для исследования.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090b16",
+  "theme_color": "#090b16",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
